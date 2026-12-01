@@ -29,6 +29,6 @@
 
 本地 Git 可管理仿真代码、实验协议、配置和分析脚本。论文阶段可给对应提交打标签，例如 `paper-v0.1`，并在运行记录里保存完整提交号。重跑旧实验时，从对应标签在独立工作目录打开旧版。已经共享的错误提交可以用 `git revert` 留下撤销记录。将压缩快照解到空目录也能复原这次的本地文件。 [Git 工作目录](https://git-scm.com/docs/git-worktree) · [Git 撤销提交](https://git-scm.com/docs/git-revert)
 
-当前 `E:/Communicator` 的 Git 根目录是 `E:/`，且 `community-queues` 尚未纳入跟踪。要采用 Git，宜先给仿真项目选一个独立的仓库根目录，明确跟踪范围，再做首次提交。代码托管可选 GitLab 或已有的机构 Git 服务。 [GitLab 标签文档](https://docs.gitlab.com/user/project/repository/tags/)
+本项目的 Git 根目录是 `E:/Communicator`。标签 `research-baseline-v0.1.0` 指向整理归档时的首次提交，包含 E001–E007 的代码和结果及 E008–E010 的方案。GitHub 私有远程用于备份和后续协作。 [项目仓库](https://github.com/foreverfine77/community-network-congestion)
 
 科研存档可分两步。实验前想保留带时间戳的方案，用 OSF Registries 预注册，需要时可设公开延迟。投稿时，用 Zenodo 发布产生论文图表的某一版代码、数据和复现说明，引用该版本的 DOI。两者都可从本地文件开始。 [OSF 注册说明](https://help.osf.io/article/770-registrations) · [Zenodo 版本说明](https://help.zenodo.org/docs/deposit/manage-versions/)
