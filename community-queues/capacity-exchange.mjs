@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { RoutingDiagnostics } from './routing-diagnostics.mjs';
 import { schedule, simulate, traffic } from './simulation.mjs';
 import { random, shuffle, topology } from './topology.mjs';
@@ -23,7 +24,7 @@ function toCsv(rows) {
   return [columns.join(','), ...rows.map(row => columns.map(column => row[column] ?? '').join(','))].join('\n') + '\n';
 }
 
-function assignService(graph) {
+export function assignService(graph) {
   const { seed, crossEdges, nodes, n, size, bridge, degree } = graph;
   const draw = random(seed + 9887 + crossEdges);
   const cycles = {
@@ -149,4 +150,4 @@ async function run() {
   console.log({ scenarios: referenceThresholds.length, scanRuns: scan.length, fixedLoadRuns: fixedLoad.length });
 }
 
-await run();
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await run();

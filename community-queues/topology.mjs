@@ -17,7 +17,7 @@ export function shuffle(values, draw) {
   return order;
 }
 
-export function topology(seed, crossEdges) {
+export function topology(seed, crossEdges, family = 'preferential') {
   const size = 100;
   const n = 2 * size;
   const edgeCount = 680;
@@ -26,7 +26,15 @@ export function topology(seed, crossEdges) {
   const add = (a, b) => { edges[a].add(b); edges[b].add(a); };
   const draw = random(seed);
   const sides = [nodes.slice(0, size), nodes.slice(size)];
+  if (family !== 'preferential' && family !== 'ring') throw new Error('Unknown topology family: ' + family);
   for (const side of sides) {
+    if (family === 'ring') {
+      for (let i = 0; i < size; i++) {
+        add(side[i], side[(i + 1) % size]);
+        add(side[i], side[(i + 2) % size]);
+      }
+      continue;
+    }
     const preferential = [];
     for (let i = 0; i < 3; i++) {
       add(side[i], side[(i + 1) % 3]);
@@ -48,7 +56,7 @@ export function topology(seed, crossEdges) {
   const possibleCross = shuffle(left.flatMap(a => right.filter(b => !edges[a].has(b)).map(b => [a, b])), draw);
   for (const [a, b] of possibleCross.slice(0, crossEdges - left.length)) add(a, b);
   for (const side of sides) {
-    const extras = (edgeCount - crossEdges) / 2 - 197;
+    const extras = (edgeCount - crossEdges) / 2 - (family === 'ring' ? 2 * size : 197);
     for (let i = 0; i < extras;) {
       const a = side[draw(size)];
       const b = side[draw(size)];

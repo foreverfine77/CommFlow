@@ -1,0 +1,290 @@
+{
+  "auc": [
+    {
+      "estimates": {
+        "oldAuc": 0.9751009163781064,
+        "rateAuc": 0.9469017237091313,
+        "updatedAuc": 0.9566776989152685,
+        "diffRate": 0.028199192668975148,
+        "diffUpdated": 0.018423217462837902,
+        "withinRateAuc": 0.8630868426355027
+      },
+      "difference95": [
+        0.001614729300840773,
+        0.05657231085949563
+      ],
+      "versusPeak95": [
+        0.012048192771084338,
+        0.02509760178471835
+      ]
+    },
+    {
+      "estimates": {
+        "oldAuc": 0.9615037176012786,
+        "rateAuc": 0.9252657911194496,
+        "updatedAuc": 0.9219303731498854,
+        "diffRate": 0.03623792648182892,
+        "diffUpdated": 0.03957334445139323,
+        "withinRateAuc": 0.8448460508701473
+      },
+      "difference95": [
+        0.02873712906530534,
+        0.04335239955357143
+      ],
+      "versusPeak95": [
+        0.034349819394276185,
+        0.0448
+      ]
+    }
+  ],
+  "byProfile": [
+    {
+      "profile": "steady",
+      "scenarios": 96,
+      "oldDetect200": 53,
+      "oldDetect600": 31,
+      "preAlarms": 0,
+      "alarms": 0,
+      "alarmsBefore400": 0,
+      "medianOffset": null,
+      "oracleVsOld": {
+        "estimate": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "robustVsOld": {
+        "estimate": 120428.05208333334,
+        "ci95": [
+          57884.38541666667,
+          183027.46875
+        ]
+      },
+      "onlineVsOld": {
+        "estimate": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "onlineVsOracle": {
+        "estimate": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "onlineVsRobust": {
+        "estimate": -120428.05208333334,
+        "ci95": [
+          -183027.46875,
+          -57884.38541666667
+        ]
+      }
+    },
+    {
+      "profile": "mild",
+      "scenarios": 96,
+      "oldDetect200": 65,
+      "oldDetect600": 47,
+      "preAlarms": 0,
+      "alarms": 96,
+      "alarmsBefore400": 0,
+      "medianOffset": 450,
+      "oracleVsOld": {
+        "estimate": -30017.67708333333,
+        "ci95": [
+          -55666.05208333333,
+          -9294.895833333332
+        ]
+      },
+      "robustVsOld": {
+        "estimate": 46114.4375,
+        "ci95": [
+          -10893.052083333332,
+          95984.71875000001
+        ]
+      },
+      "onlineVsOld": {
+        "estimate": -21403.96875,
+        "ci95": [
+          -30838.624999999996,
+          -13974.28125
+        ]
+      },
+      "onlineVsOracle": {
+        "estimate": 8613.708333333334,
+        "ci95": [
+          -5323.84375,
+          25063.697916666664
+        ]
+      },
+      "onlineVsRobust": {
+        "estimate": -67518.40625,
+        "ci95": [
+          -111564.62499999999,
+          -18507.270833333336
+        ]
+      }
+    },
+    {
+      "profile": "strong",
+      "scenarios": 96,
+      "oldDetect200": 71,
+      "oldDetect600": 64,
+      "preAlarms": 0,
+      "alarms": 96,
+      "alarmsBefore400": 0,
+      "medianOffset": 450,
+      "oracleVsOld": {
+        "estimate": -110600.46875,
+        "ci95": [
+          -135942.65625,
+          -87920.03125
+        ]
+      },
+      "robustVsOld": {
+        "estimate": -31232.385416666668,
+        "ci95": [
+          -86890.54166666667,
+          10460.395833333334
+        ]
+      },
+      "onlineVsOld": {
+        "estimate": -55879.28125000001,
+        "ci95": [
+          -69886.98958333333,
+          -42855.47916666667
+        ]
+      },
+      "onlineVsOracle": {
+        "estimate": 54721.1875,
+        "ci95": [
+          42005.38541666667,
+          69341.78125
+        ]
+      },
+      "onlineVsRobust": {
+        "estimate": -24646.895833333336,
+        "ci95": [
+          -63499.833333333336,
+          24125.8125
+        ]
+      }
+    },
+    {
+      "profile": "ramp",
+      "scenarios": 96,
+      "oldDetect200": 70,
+      "oldDetect600": 64,
+      "preAlarms": 0,
+      "alarms": 96,
+      "alarmsBefore400": 0,
+      "medianOffset": 650,
+      "oracleVsOld": {
+        "estimate": -50673.5,
+        "ci95": [
+          -74895.83333333334,
+          -31345.916666666664
+        ]
+      },
+      "robustVsOld": {
+        "estimate": 32569.197916666668,
+        "ci95": [
+          -24446.322916666664,
+          79877.63541666667
+        ]
+      },
+      "onlineVsOld": {
+        "estimate": -36233.95833333333,
+        "ci95": [
+          -45969.0625,
+          -27777.635416666664
+        ]
+      },
+      "onlineVsOracle": {
+        "estimate": 14439.541666666666,
+        "ci95": [
+          -854.333333333333,
+          32547.833333333336
+        ]
+      },
+      "onlineVsRobust": {
+        "estimate": -68803.15625,
+        "ci95": [
+          -116585.35416666666,
+          -17800.46875
+        ]
+      }
+    },
+    {
+      "profile": "pulse",
+      "scenarios": 96,
+      "oldDetect200": 54,
+      "oldDetect600": 28,
+      "preAlarms": 0,
+      "alarms": 96,
+      "alarmsBefore400": 0,
+      "medianOffset": 450,
+      "oracleVsOld": {
+        "estimate": -58662.895833333336,
+        "ci95": [
+          -74977.5,
+          -43738.802083333336
+        ]
+      },
+      "robustVsOld": {
+        "estimate": 38855.91666666667,
+        "ci95": [
+          -19723.052083333336,
+          88257.11458333334
+        ]
+      },
+      "onlineVsOld": {
+        "estimate": -9562.947916666668,
+        "ci95": [
+          -19205.71875,
+          -623.625
+        ]
+      },
+      "onlineVsOracle": {
+        "estimate": 49099.947916666664,
+        "ci95": [
+          38312.447916666664,
+          60553.62500000001
+        ]
+      },
+      "onlineVsRobust": {
+        "estimate": -48418.864583333336,
+        "ci95": [
+          -90477.83333333334,
+          1609.3958333333294
+        ]
+      }
+    }
+  ],
+  "pulse": {
+    "rolling": {
+      "flagged": 64,
+      "detected": 54,
+      "missed": 0,
+      "flaggedWithoutDetection": 10
+    },
+    "peak": {
+      "flagged": 68,
+      "detected": 54,
+      "missed": 0,
+      "flaggedWithoutDetection": 14
+    }
+  },
+  "sources": {
+    "analyze-demand-profiles.mjs": "f376558eaeefbe4c914fe196b6a30dd85fe75a1e649be4901926546e3c034fc6",
+    "demand-profiles.mjs": "4670ea9953b12bc468bf20381f801681942a33147aa637d16d8ed012fa00a3b0",
+    "analyze-headroom.mjs": "fb3d66a863f1466ccea5caa83557c65bc9f6a58c1559c8c05690eff99bb74aef",
+    "headroom-projection.mjs": "6ff7157d8657baa4506cdf71deb8eba06a08e9010360313043d81c471b59b6be",
+    "E013-demand-profiles.md": "9397788c6a235f00247c4d6b89e1f4bc28d9ba28bd883a6a4b29c1089cb56eb6",
+    "planned-runs-E013.csv": "325596a41f46cb1f32349c9966dd798f1bffa349bb23a137a00697a39316f5a7"
+  },
+  "node": "v24.18.0"
+}

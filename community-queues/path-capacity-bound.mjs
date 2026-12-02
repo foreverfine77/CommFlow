@@ -7,11 +7,13 @@ const spareHops = 2;
 const iterations = 96;
 const crossShare = 90;
 
-export function prepare(graph) {
+export function prepare(graph, hotspots) {
   const { n, nodes, size, neighbors, distances } = graph;
   const frames = [];
   const stateCount = n * (spareHops + 1);
-  const demand = 100 * n * size * (size - 1);
+  const scale = hotspots ? 2 : 1;
+  const demand = scale * 100 * n * size * (size - 1);
+  const hotspotNodes = hotspots ? new Set(hotspots.flat()) : null;
   for (const destination of nodes) {
     const d = distances[destination];
     const order = [...nodes].sort((a, b) => d[a] - d[b]);
@@ -35,7 +37,8 @@ export function prepare(graph) {
     const inflow = Uint32Array.from(nodes, node => {
       if (node === destination) return 0;
       return Math.floor(node / size) === Math.floor(destination / size)
-        ? (100 - crossShare) * size : crossShare * (size - 1);
+        ? scale * (100 - crossShare) * size
+        : crossShare * (size - 1) * (1 + (hotspotNodes?.has(destination) ? size / hotspots[0].length : 0));
     });
     frames.push({ stages, offsets, links: Uint16Array.from(transitions), inflow });
   }

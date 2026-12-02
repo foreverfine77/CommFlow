@@ -1,0 +1,19 @@
+documentclass: ctexart
+classoption:
+  - UTF8
+  - fontset=windows
+papersize: a4
+fontsize: 11pt
+geometry:
+  - top=22mm
+  - bottom=23mm
+  - left=24mm
+  - right=24mm
+linestretch: 1.2
+colorlinks: true
+linkcolor: NavyBlue
+urlcolor: NavyBlue
+citecolor: NavyBlue
+link-citations: true
+reference-section-title: 参考文献
+

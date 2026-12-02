@@ -1,0 +1,561 @@
+{
+  "exploratory": [
+    {
+      "estimates": {
+        "oldAuc": 0.9453333333333334,
+        "rateAuc": 0.82,
+        "updatedAuc": 0.8546666666666667,
+        "diffRate": 0.12533333333333332,
+        "diffUpdated": 0.09066666666666667,
+        "withinRateAuc": 0.8644859813084113,
+        "delay200": 2170.425,
+        "delay600": 21665.8,
+        "extra600vs200": 19495.375
+      },
+      "intervals": {
+        "oldAuc": null,
+        "rateAuc": null,
+        "updatedAuc": null,
+        "diffRate": null,
+        "diffUpdated": null,
+        "withinRateAuc": null,
+        "delay200": null,
+        "delay600": null,
+        "extra600vs200": null
+      },
+      "split": [
+        {
+          "overload": true,
+          "count": 18,
+          "detectedBy": [
+            13,
+            16,
+            18
+          ],
+          "censored": 0,
+          "updatedDetected": 12
+        },
+        {
+          "overload": false,
+          "count": 22,
+          "detectedBy": [
+            1,
+            3,
+            7
+          ],
+          "censored": 15,
+          "updatedDetected": 1
+        }
+      ],
+      "directions": [
+        {
+          "seed": 101,
+          "size": 200,
+          "observations": 8,
+          "detected": 2,
+          "meanExtra600vs200": 15056.125,
+          "positiveDelayContrast": 8
+        },
+        {
+          "seed": 202,
+          "size": 200,
+          "observations": 8,
+          "detected": 7,
+          "meanExtra600vs200": 832,
+          "positiveDelayContrast": 5
+        },
+        {
+          "seed": 303,
+          "size": 200,
+          "observations": 8,
+          "detected": 4,
+          "meanExtra600vs200": 12332,
+          "positiveDelayContrast": 6
+        },
+        {
+          "seed": 404,
+          "size": 200,
+          "observations": 8,
+          "detected": 7,
+          "meanExtra600vs200": 35547.25,
+          "positiveDelayContrast": 7
+        },
+        {
+          "seed": 505,
+          "size": 200,
+          "observations": 8,
+          "detected": 5,
+          "meanExtra600vs200": 33709.5,
+          "positiveDelayContrast": 8
+        }
+      ]
+    },
+    {
+      "estimates": {
+        "oldAuc": 0.9986666666666667,
+        "rateAuc": 0.9266666666666666,
+        "updatedAuc": 0.8813333333333333,
+        "diffRate": 0.072,
+        "diffUpdated": 0.11733333333333333,
+        "withinRateAuc": 0.9883720930232558,
+        "delay200": 2170.425,
+        "delay600": 21665.8,
+        "extra600vs200": 19495.375
+      },
+      "intervals": {
+        "oldAuc": null,
+        "rateAuc": null,
+        "updatedAuc": null,
+        "diffRate": null,
+        "diffUpdated": null,
+        "withinRateAuc": null,
+        "delay200": null,
+        "delay600": null,
+        "extra600vs200": null
+      },
+      "split": [
+        {
+          "overload": true,
+          "count": 18,
+          "detectedBy": [
+            0,
+            0,
+            15
+          ],
+          "censored": 3,
+          "updatedDetected": 12
+        },
+        {
+          "overload": false,
+          "count": 22,
+          "detectedBy": [
+            0,
+            0,
+            0
+          ],
+          "censored": 22,
+          "updatedDetected": 1
+        }
+      ],
+      "directions": [
+        {
+          "seed": 101,
+          "size": 600,
+          "observations": 8,
+          "detected": 2,
+          "meanExtra600vs200": 15056.125,
+          "positiveDelayContrast": 8
+        },
+        {
+          "seed": 202,
+          "size": 600,
+          "observations": 8,
+          "detected": 4,
+          "meanExtra600vs200": 832,
+          "positiveDelayContrast": 5
+        },
+        {
+          "seed": 303,
+          "size": 600,
+          "observations": 8,
+          "detected": 2,
+          "meanExtra600vs200": 12332,
+          "positiveDelayContrast": 6
+        },
+        {
+          "seed": 404,
+          "size": 600,
+          "observations": 8,
+          "detected": 5,
+          "meanExtra600vs200": 35547.25,
+          "positiveDelayContrast": 7
+        },
+        {
+          "seed": 505,
+          "size": 600,
+          "observations": 8,
+          "detected": 2,
+          "meanExtra600vs200": 33709.5,
+          "positiveDelayContrast": 8
+        }
+      ]
+    }
+  ],
+  "replication": [
+    {
+      "estimates": {
+        "oldAuc": 0.9846927266282105,
+        "rateAuc": 0.9524507750314202,
+        "updatedAuc": 0.9577196996551836,
+        "diffRate": 0.03224195159679031,
+        "diffUpdated": 0.026973026973026972,
+        "withinRateAuc": 0.8930232558139535,
+        "delay200": 5874.8694444444445,
+        "delay600": 32195.36111111111,
+        "extra600vs200": 26320.49166666667
+      },
+      "intervals": {
+        "oldAuc": [
+          0.9779272727272728,
+          0.9908462424785559
+        ],
+        "rateAuc": [
+          0.9166808510638298,
+          0.9798648268093495
+        ],
+        "updatedAuc": [
+          0.9224433033804023,
+          0.9848338575566006
+        ],
+        "diffRate": [
+          0.0074472096530920065,
+          0.06562881562881563
+        ],
+        "diffUpdated": [
+          0.002715440556821374,
+          0.05947796320068464
+        ],
+        "withinRateAuc": [
+          0.7710396039603961,
+          0.9455010972933431
+        ],
+        "delay200": [
+          -334.5916666666665,
+          12032.469444444445
+        ],
+        "delay600": [
+          17171.93611111111,
+          49001.54722222222
+        ],
+        "extra600vs200": [
+          16187.525,
+          37555.45
+        ]
+      },
+      "split": [
+        {
+          "overload": true,
+          "count": 201,
+          "detectedBy": [
+            157,
+            174,
+            194
+          ],
+          "censored": 7,
+          "updatedDetected": 155
+        },
+        {
+          "overload": false,
+          "count": 159,
+          "detectedBy": [
+            4,
+            6,
+            23
+          ],
+          "censored": 136,
+          "updatedDetected": 6
+        }
+      ],
+      "directions": [
+        {
+          "seed": 1101,
+          "size": 200,
+          "observations": 30,
+          "detected": 18,
+          "meanExtra600vs200": 43634.433333333334,
+          "positiveDelayContrast": 25
+        },
+        {
+          "seed": 1202,
+          "size": 200,
+          "observations": 30,
+          "detected": 22,
+          "meanExtra600vs200": 4454.6,
+          "positiveDelayContrast": 20
+        },
+        {
+          "seed": 1303,
+          "size": 200,
+          "observations": 30,
+          "detected": 16,
+          "meanExtra600vs200": 33499.7,
+          "positiveDelayContrast": 30
+        },
+        {
+          "seed": 1404,
+          "size": 200,
+          "observations": 30,
+          "detected": 17,
+          "meanExtra600vs200": 17795.833333333332,
+          "positiveDelayContrast": 29
+        },
+        {
+          "seed": 1505,
+          "size": 200,
+          "observations": 30,
+          "detected": 16,
+          "meanExtra600vs200": 11520.3,
+          "positiveDelayContrast": 16
+        },
+        {
+          "seed": 1606,
+          "size": 200,
+          "observations": 30,
+          "detected": 18,
+          "meanExtra600vs200": 8139.7,
+          "positiveDelayContrast": 15
+        },
+        {
+          "seed": 1707,
+          "size": 200,
+          "observations": 30,
+          "detected": 17,
+          "meanExtra600vs200": 38463.2,
+          "positiveDelayContrast": 30
+        },
+        {
+          "seed": 1808,
+          "size": 200,
+          "observations": 30,
+          "detected": 17,
+          "meanExtra600vs200": 11248.633333333333,
+          "positiveDelayContrast": 23
+        },
+        {
+          "seed": 1909,
+          "size": 200,
+          "observations": 30,
+          "detected": 15,
+          "meanExtra600vs200": 13688.333333333334,
+          "positiveDelayContrast": 21
+        },
+        {
+          "seed": 2010,
+          "size": 200,
+          "observations": 30,
+          "detected": 28,
+          "meanExtra600vs200": 74317.5,
+          "positiveDelayContrast": 30
+        },
+        {
+          "seed": 2111,
+          "size": 200,
+          "observations": 30,
+          "detected": 17,
+          "meanExtra600vs200": 29053.5,
+          "positiveDelayContrast": 25
+        },
+        {
+          "seed": 2212,
+          "size": 200,
+          "observations": 30,
+          "detected": 16,
+          "meanExtra600vs200": 30030.166666666668,
+          "positiveDelayContrast": 21
+        }
+      ]
+    },
+    {
+      "estimates": {
+        "oldAuc": 0.9903558984569437,
+        "rateAuc": 0.9591836734693877,
+        "updatedAuc": 0.9638501742160279,
+        "diffRate": 0.031172224987555997,
+        "diffUpdated": 0.02650572424091588,
+        "withinRateAuc": 0.9298043728423475,
+        "delay200": 5874.8694444444445,
+        "delay600": 32195.36111111111,
+        "extra600vs200": 26320.49166666667
+      },
+      "intervals": {
+        "oldAuc": [
+          0.9823813583404376,
+          0.9972755417956657
+        ],
+        "rateAuc": [
+          0.9289418446721818,
+          0.9868571428571429
+        ],
+        "updatedAuc": [
+          0.9336216216216217,
+          0.9904933775901518
+        ],
+        "diffRate": [
+          0.00472608024691358,
+          0.0624556313466465
+        ],
+        "diffUpdated": [
+          0.0015396952686447473,
+          0.05703703703703704
+        ],
+        "withinRateAuc": [
+          0.827755905511811,
+          0.9863481228668942
+        ],
+        "delay200": [
+          -334.5916666666665,
+          12032.469444444445
+        ],
+        "delay600": [
+          17171.93611111111,
+          49001.54722222222
+        ],
+        "extra600vs200": [
+          16187.525,
+          37555.45
+        ]
+      },
+      "split": [
+        {
+          "overload": true,
+          "count": 201,
+          "detectedBy": [
+            0,
+            0,
+            164
+          ],
+          "censored": 37,
+          "updatedDetected": 155
+        },
+        {
+          "overload": false,
+          "count": 159,
+          "detectedBy": [
+            0,
+            0,
+            0
+          ],
+          "censored": 159,
+          "updatedDetected": 6
+        }
+      ],
+      "directions": [
+        {
+          "seed": 1101,
+          "size": 600,
+          "observations": 30,
+          "detected": 15,
+          "meanExtra600vs200": 43634.433333333334,
+          "positiveDelayContrast": 25
+        },
+        {
+          "seed": 1202,
+          "size": 600,
+          "observations": 30,
+          "detected": 17,
+          "meanExtra600vs200": 4454.6,
+          "positiveDelayContrast": 20
+        },
+        {
+          "seed": 1303,
+          "size": 600,
+          "observations": 30,
+          "detected": 12,
+          "meanExtra600vs200": 33499.7,
+          "positiveDelayContrast": 30
+        },
+        {
+          "seed": 1404,
+          "size": 600,
+          "observations": 30,
+          "detected": 13,
+          "meanExtra600vs200": 17795.833333333332,
+          "positiveDelayContrast": 29
+        },
+        {
+          "seed": 1505,
+          "size": 600,
+          "observations": 30,
+          "detected": 11,
+          "meanExtra600vs200": 11520.3,
+          "positiveDelayContrast": 16
+        },
+        {
+          "seed": 1606,
+          "size": 600,
+          "observations": 30,
+          "detected": 13,
+          "meanExtra600vs200": 8139.7,
+          "positiveDelayContrast": 15
+        },
+        {
+          "seed": 1707,
+          "size": 600,
+          "observations": 30,
+          "detected": 12,
+          "meanExtra600vs200": 38463.2,
+          "positiveDelayContrast": 30
+        },
+        {
+          "seed": 1808,
+          "size": 600,
+          "observations": 30,
+          "detected": 13,
+          "meanExtra600vs200": 11248.633333333333,
+          "positiveDelayContrast": 23
+        },
+        {
+          "seed": 1909,
+          "size": 600,
+          "observations": 30,
+          "detected": 9,
+          "meanExtra600vs200": 13688.333333333334,
+          "positiveDelayContrast": 21
+        },
+        {
+          "seed": 2010,
+          "size": 600,
+          "observations": 30,
+          "detected": 24,
+          "meanExtra600vs200": 74317.5,
+          "positiveDelayContrast": 30
+        },
+        {
+          "seed": 2111,
+          "size": 600,
+          "observations": 30,
+          "detected": 13,
+          "meanExtra600vs200": 29053.5,
+          "positiveDelayContrast": 25
+        },
+        {
+          "seed": 2212,
+          "size": 600,
+          "observations": 30,
+          "detected": 12,
+          "meanExtra600vs200": 30030.166666666668,
+          "positiveDelayContrast": 21
+        }
+      ]
+    }
+  ],
+  "secondary": {
+    "delay200": {
+      "comparablePairs": 12419,
+      "concordance": 0.6244464127546502
+    },
+    "delay600": {
+      "comparablePairs": 12420,
+      "concordance": 0.6714170692431563
+    },
+    "extra600vs200": {
+      "comparablePairs": 12419,
+      "concordance": 0.6630163459215718
+    }
+  },
+  "sources": {
+    "analyze-headroom.mjs": "0e9222a9cfa04e525b08dc8126d77f3d09af5a392331529652140816347a2eda",
+    "headroom-projection.mjs": "37762d98a74d5b94af4bf412a23c5537364a3176f23e89c5a26bc7804b8dd81b",
+    "demand-shift-metrics.mjs": "31d27d14c93a22e5da632e5f8b9ee36dbf4243617c61b462dd0d61aa6a8166b1",
+    "../path-capacity-bound.mjs": "8aa66c208f9208eceab1f2a868b9a5255865a364e8e0253da464aa08dd806901",
+    "../topology.mjs": "39df897d8f90a903ddc220ae7fd56e6fceab1acfdc382df818d223b24b7f2b33",
+    "E011-headroom.md": "0e0cb64b5905f95a5da013f9b3c1825a928e8b167358e8d56e5dbb018a81af2a",
+    "planned-runs-E011.csv": "c7212df777c3cff76b6412e1699851a3aeaa157d43ecb4845d6ae1d71ab403aa",
+    "planned-runs.csv": "be47867f286cb275d236df172efce4e9b9a93e4b12951e384aa3ef59078f89c9"
+  },
+  "batches": [
+    "2026-12-01T15-40-13-537Z-51468",
+    "2026-12-01T16-16-46-593Z-28604"
+  ],
+  "node": "v24.18.0"
+}

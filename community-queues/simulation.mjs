@@ -58,7 +58,7 @@ function enqueue(queued, head, tail, next, node, packet) {
 
 export function simulate(graph, packets, reads, {
   rate, budget, warmup, block, delayed, queueWeight = 0.6, diagnostics, serviceCycle, normalizeQueueByService = false,
-  packetRoutes,
+  packetRoutes, trace,
 }) {
   const { n, neighbors, distances, groups, groupsByNode } = graph;
   const totalSteps = warmup + 3 * block;
@@ -85,6 +85,7 @@ export function simulate(graph, packets, reads, {
     if (average === 0) throw new Error('Waiting estimate requires positive mean service at each node');
     return queueWeight / average;
   }) : null;
+  const bridgeNodes = groups.bridge;
   let delivered = 0;
   let measuredDelivered = 0;
   let delaySum = 0;
@@ -97,6 +98,7 @@ export function simulate(graph, packets, reads, {
   let wrongCost = 0;
 
   for (let t = 0; t < totalSteps; t++) {
+    const deliveredBefore = delivered;
     const measuring = t >= warmup;
     const service = serviceCycle?.[t % serviceCycle.length];
     const cohortEnd = warmup + 2 * block;
@@ -181,6 +183,7 @@ export function simulate(graph, packets, reads, {
       }
       delivered++;
       const born = Math.floor(packet / packets.maxRate);
+      if (trace) trace.recordDelivery(born, t - born + 1);
       if (born >= warmup && born < cohortEnd) {
         cohortDelivered++;
         cohortElapsed += t - born + 1;
@@ -193,6 +196,8 @@ export function simulate(graph, packets, reads, {
         detourSum += extra;
       }
     }
+    if (trace) trace.recordStep(t, sum(queued), bridgeNodes.reduce((total, node) => total + queued[node], 0),
+      delivered - deliveredBefore);
     if (measuring) {
       const row = blockSums[Math.floor((t - warmup) / block)];
       for (let node = 0; node < n; node++) row[node] += queued[node];

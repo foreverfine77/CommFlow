@@ -1,0 +1,1047 @@
+{
+  "python": "3.11.7 (tags/v3.11.7:fa7a6f2, Dec  4 2023, 19:24:49) [MSC v.1937 64 bit (AMD64)]",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "inputs": {
+    "abilene-sndlib-native.tgz": "2f311130d77e40db88da1aa6db8055b6fce8d077bf4bae87398563e1b84e70ce",
+    "abilene-topology.txt": "cf951d6a6c007eb54f85518dc7b846ab15507d8b3216a26f4a4af4d465054db1"
+  },
+  "protocolSha256": "7be130b2e9df9f8f3a51d7b295d2939d7b0a3ac8d310aa1a78e01c59010b3a98",
+  "codeSha256": "adcebdc99c947fb5b36895d5621fe9b0875700f7415a8a4fe3e23db81c550cff",
+  "trainMatrices": 4032,
+  "testMatrices": 44064,
+  "firstMinute": 17968320,
+  "splitMinute": 18008640,
+  "lastMinute": 18247675,
+  "gapCountTest": 3,
+  "commonScale": 13.872401828161365,
+  "trainScenarioMinutes": [
+    17968320,
+    17969660,
+    17971005,
+    17972350,
+    17973690,
+    17975035,
+    17976380,
+    17977725,
+    17979065,
+    17980410,
+    17981755,
+    17983100,
+    17984440,
+    17985785,
+    17987130,
+    17988475
+  ],
+  "oldMeanObjective": 0.14664378932199124,
+  "oldWorstOnTrainingScenarios": 0.20805246808157205,
+  "robustWorstOnTrainingScenarios": 0.19160488530072495,
+  "policies": [
+    "mean",
+    "robust",
+    "online"
+  ],
+  "analyses": [
+    {
+      "pressure": "native",
+      "multiplier": 1,
+      "predictionWindows": 44040,
+      "weeks": 24,
+      "growth": [
+        0,
+        0,
+        0
+      ],
+      "auc": {
+        "point": null,
+        "difference": null,
+        "difference95": null
+      },
+      "cumulativeMbitHours": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peakMbit": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "switches": 0,
+      "weekly": [
+        {
+          "week": 4,
+          "windows": 863,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 5,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 6,
+          "windows": 1147,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 7,
+          "windows": 1151,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 8,
+          "windows": 1434,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 9,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 10,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 11,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 12,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 13,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 14,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 15,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 16,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 17,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 18,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 19,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 20,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 21,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 22,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 23,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 24,
+          "windows": 1722,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 25,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 26,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 27,
+          "windows": 1435,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pressure": "0.85",
+      "multiplier": 11.79154155393716,
+      "predictionWindows": 44040,
+      "weeks": 24,
+      "growth": [
+        3506,
+        3816,
+        3597
+      ],
+      "auc": {
+        "point": [
+          0.9174385895809483,
+          0.8715870805859854,
+          0.9882436345860909
+        ],
+        "difference": 0.04585150899496282,
+        "difference95": [
+          0.01826674842279235,
+          0.07696477731813185
+        ]
+      },
+      "cumulativeMbitHours": [
+        4849978524419.137,
+        5613410892003.664,
+        5502436233259.165
+      ],
+      "peakMbit": [
+        23637782797.350513,
+        21983618033.25533,
+        22263621791.132183
+      ],
+      "switches": 671,
+      "weekly": [
+        {
+          "week": 4,
+          "windows": 863,
+          "growth": [
+            241,
+            242,
+            208
+          ]
+        },
+        {
+          "week": 5,
+          "windows": 2016,
+          "growth": [
+            613,
+            628,
+            568
+          ]
+        },
+        {
+          "week": 6,
+          "windows": 1147,
+          "growth": [
+            358,
+            360,
+            356
+          ]
+        },
+        {
+          "week": 7,
+          "windows": 1151,
+          "growth": [
+            63,
+            169,
+            197
+          ]
+        },
+        {
+          "week": 8,
+          "windows": 1434,
+          "growth": [
+            403,
+            506,
+            474
+          ]
+        },
+        {
+          "week": 9,
+          "windows": 2016,
+          "growth": [
+            177,
+            182,
+            176
+          ]
+        },
+        {
+          "week": 10,
+          "windows": 2016,
+          "growth": [
+            125,
+            125,
+            123
+          ]
+        },
+        {
+          "week": 11,
+          "windows": 2016,
+          "growth": [
+            148,
+            147,
+            141
+          ]
+        },
+        {
+          "week": 12,
+          "windows": 2016,
+          "growth": [
+            111,
+            112,
+            110
+          ]
+        },
+        {
+          "week": 13,
+          "windows": 2016,
+          "growth": [
+            93,
+            110,
+            98
+          ]
+        },
+        {
+          "week": 14,
+          "windows": 2016,
+          "growth": [
+            133,
+            120,
+            106
+          ]
+        },
+        {
+          "week": 15,
+          "windows": 2016,
+          "growth": [
+            170,
+            190,
+            180
+          ]
+        },
+        {
+          "week": 16,
+          "windows": 2016,
+          "growth": [
+            190,
+            205,
+            197
+          ]
+        },
+        {
+          "week": 17,
+          "windows": 2016,
+          "growth": [
+            19,
+            21,
+            19
+          ]
+        },
+        {
+          "week": 18,
+          "windows": 2016,
+          "growth": [
+            156,
+            167,
+            155
+          ]
+        },
+        {
+          "week": 19,
+          "windows": 2016,
+          "growth": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "week": 20,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 21,
+          "windows": 2016,
+          "growth": [
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "week": 22,
+          "windows": 2016,
+          "growth": [
+            76,
+            75,
+            70
+          ]
+        },
+        {
+          "week": 23,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 24,
+          "windows": 1722,
+          "growth": [
+            27,
+            27,
+            27
+          ]
+        },
+        {
+          "week": 25,
+          "windows": 2016,
+          "growth": [
+            75,
+            120,
+            101
+          ]
+        },
+        {
+          "week": 26,
+          "windows": 2016,
+          "growth": [
+            258,
+            295,
+            277
+          ]
+        },
+        {
+          "week": 27,
+          "windows": 1435,
+          "growth": [
+            66,
+            10,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "pressure": "1.00",
+      "multiplier": 13.872401828161365,
+      "predictionWindows": 44040,
+      "weeks": 24,
+      "growth": [
+        4704,
+        5055,
+        4867
+      ],
+      "auc": {
+        "point": [
+          0.9154452863105788,
+          0.8659741288726188,
+          0.9804697498025039
+        ],
+        "difference": 0.049471157437959934,
+        "difference95": [
+          0.020878846366868858,
+          0.08301936213000204
+        ]
+      },
+      "cumulativeMbitHours": [
+        8282021130709.373,
+        9021956641115.469,
+        9099648866730.557
+      ],
+      "peakMbit": [
+        33972546183.169617,
+        31466912168.966198,
+        31595927866.74292
+      ],
+      "switches": 746,
+      "weekly": [
+        {
+          "week": 4,
+          "windows": 863,
+          "growth": [
+            354,
+            420,
+            401
+          ]
+        },
+        {
+          "week": 5,
+          "windows": 2016,
+          "growth": [
+            742,
+            902,
+            875
+          ]
+        },
+        {
+          "week": 6,
+          "windows": 1147,
+          "growth": [
+            365,
+            368,
+            365
+          ]
+        },
+        {
+          "week": 7,
+          "windows": 1151,
+          "growth": [
+            228,
+            384,
+            365
+          ]
+        },
+        {
+          "week": 8,
+          "windows": 1434,
+          "growth": [
+            666,
+            590,
+            587
+          ]
+        },
+        {
+          "week": 9,
+          "windows": 2016,
+          "growth": [
+            187,
+            195,
+            188
+          ]
+        },
+        {
+          "week": 10,
+          "windows": 2016,
+          "growth": [
+            131,
+            132,
+            127
+          ]
+        },
+        {
+          "week": 11,
+          "windows": 2016,
+          "growth": [
+            158,
+            159,
+            151
+          ]
+        },
+        {
+          "week": 12,
+          "windows": 2016,
+          "growth": [
+            114,
+            121,
+            115
+          ]
+        },
+        {
+          "week": 13,
+          "windows": 2016,
+          "growth": [
+            125,
+            142,
+            136
+          ]
+        },
+        {
+          "week": 14,
+          "windows": 2016,
+          "growth": [
+            230,
+            211,
+            213
+          ]
+        },
+        {
+          "week": 15,
+          "windows": 2016,
+          "growth": [
+            206,
+            221,
+            224
+          ]
+        },
+        {
+          "week": 16,
+          "windows": 2016,
+          "growth": [
+            224,
+            225,
+            224
+          ]
+        },
+        {
+          "week": 17,
+          "windows": 2016,
+          "growth": [
+            25,
+            30,
+            24
+          ]
+        },
+        {
+          "week": 18,
+          "windows": 2016,
+          "growth": [
+            165,
+            174,
+            165
+          ]
+        },
+        {
+          "week": 19,
+          "windows": 2016,
+          "growth": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "week": 20,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 21,
+          "windows": 2016,
+          "growth": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "week": 22,
+          "windows": 2016,
+          "growth": [
+            115,
+            94,
+            96
+          ]
+        },
+        {
+          "week": 23,
+          "windows": 2016,
+          "growth": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "week": 24,
+          "windows": 1722,
+          "growth": [
+            60,
+            31,
+            33
+          ]
+        },
+        {
+          "week": 25,
+          "windows": 2016,
+          "growth": [
+            130,
+            220,
+            186
+          ]
+        },
+        {
+          "week": 26,
+          "windows": 2016,
+          "growth": [
+            293,
+            384,
+            340
+          ]
+        },
+        {
+          "week": 27,
+          "windows": 1435,
+          "growth": [
+            180,
+            46,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "pressure": "1.15",
+      "multiplier": 15.953262102385569,
+      "predictionWindows": 44040,
+      "weeks": 24,
+      "growth": [
+        5785,
+        5844,
+        5859
+      ],
+      "auc": {
+        "point": [
+          0.9199844242232473,
+          0.8844922266277777,
+          0.9734711038727404
+        ],
+        "difference": 0.03549219759546962,
+        "difference95": [
+          0.01427889506562066,
+          0.06261063839301938
+        ]
+      },
+      "cumulativeMbitHours": [
+        16753165560867.639,
+        15502554521421.674,
+        16665290019019.455
+      ],
+      "peakMbit": [
+        45754663279.223854,
+        41793206588.40913,
+        41843768758.59865
+      ],
+      "switches": 774,
+      "weekly": [
+        {
+          "week": 4,
+          "windows": 863,
+          "growth": [
+            518,
+            458,
+            450
+          ]
+        },
+        {
+          "week": 5,
+          "windows": 2016,
+          "growth": [
+            914,
+            970,
+            963
+          ]
+        },
+        {
+          "week": 6,
+          "windows": 1147,
+          "growth": [
+            392,
+            389,
+            388
+          ]
+        },
+        {
+          "week": 7,
+          "windows": 1151,
+          "growth": [
+            426,
+            408,
+            463
+          ]
+        },
+        {
+          "week": 8,
+          "windows": 1434,
+          "growth": [
+            804,
+            704,
+            752
+          ]
+        },
+        {
+          "week": 9,
+          "windows": 2016,
+          "growth": [
+            191,
+            217,
+            209
+          ]
+        },
+        {
+          "week": 10,
+          "windows": 2016,
+          "growth": [
+            141,
+            140,
+            131
+          ]
+        },
+        {
+          "week": 11,
+          "windows": 2016,
+          "growth": [
+            167,
+            169,
+            169
+          ]
+        },
+        {
+          "week": 12,
+          "windows": 2016,
+          "growth": [
+            119,
+            119,
+            118
+          ]
+        },
+        {
+          "week": 13,
+          "windows": 2016,
+          "growth": [
+            114,
+            128,
+            128
+          ]
+        },
+        {
+          "week": 14,
+          "windows": 2016,
+          "growth": [
+            109,
+            225,
+            204
+          ]
+        },
+        {
+          "week": 15,
+          "windows": 2016,
+          "growth": [
+            224,
+            206,
+            230
+          ]
+        },
+        {
+          "week": 16,
+          "windows": 2016,
+          "growth": [
+            242,
+            268,
+            272
+          ]
+        },
+        {
+          "week": 17,
+          "windows": 2016,
+          "growth": [
+            64,
+            54,
+            51
+          ]
+        },
+        {
+          "week": 18,
+          "windows": 2016,
+          "growth": [
+            174,
+            190,
+            174
+          ]
+        },
+        {
+          "week": 19,
+          "windows": 2016,
+          "growth": [
+            3,
+            6,
+            3
+          ]
+        },
+        {
+          "week": 20,
+          "windows": 2016,
+          "growth": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "week": 21,
+          "windows": 2016,
+          "growth": [
+            4,
+            11,
+            4
+          ]
+        },
+        {
+          "week": 22,
+          "windows": 2016,
+          "growth": [
+            130,
+            130,
+            119
+          ]
+        },
+        {
+          "week": 23,
+          "windows": 2016,
+          "growth": [
+            0,
+            6,
+            0
+          ]
+        },
+        {
+          "week": 24,
+          "windows": 1722,
+          "growth": [
+            120,
+            45,
+            48
+          ]
+        },
+        {
+          "week": 25,
+          "windows": 2016,
+          "growth": [
+            220,
+            243,
+            264
+          ]
+        },
+        {
+          "week": 26,
+          "windows": 2016,
+          "growth": [
+            381,
+            510,
+            473
+          ]
+        },
+        {
+          "week": 27,
+          "windows": 1435,
+          "growth": [
+            328,
+            246,
+            246
+          ]
+        }
+      ]
+    }
+  ]
+}
