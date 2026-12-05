@@ -21,6 +21,10 @@
 
 ## 正文主张的尺度
 
+Bramson 的 FIFO 反例说明节点平均负荷低于服务能力仍不足以推出多类 FIFO 排队网络稳定。Tassiulas 和 Ephremides 在给定可行服务集合下建立了最大权重调度的稳定区域。本文用工作量守恒给出超载下界，以空队列起跑的逐包轨迹衡量有限期性能，并另跑逐目的地 Max-Weight。 [Bramson](https://doi.org/10.1214/aoap/1177005066) · [Tassiulas–Ephremides](https://doi.org/10.1109/9.182479) · [逐包对照](community-queues/experiments/follow-up-results/packet-policies.md)
+
+发包率扫描与复杂网络拥塞转折研究有直接联系。Guimerà 等考察并发搜索下拓扑和拥塞的耦合，Zhao 等估计固定网络上的临界注入率。CommFlow 先扫发包率定位转折，再在相同总量下改变目的地。峰值利用率的总体排序优势随积压判据改变。 [Guimerà 等](https://doi.org/10.1103/PhysRevLett.89.248701) · [Zhao 等](https://doi.org/10.1103/PhysRevE.71.026125) · [趋势敏感性](community-queues/experiments/follow-up-results/headroom-limits.md)
+
 在固定总注入率的社团网络仿真中，按改变后的源宿需求计算旧路径的瓶颈利用率，比只用总发包率更能区分后续持续积压。用同一批到达做稳健分流与延迟换路的配对对照，可以量化突变前成本和突变后节省的积压。已知需求的风险排序与仅凭历史数据提前发警报是两种评价，后者在 E015 中加入余量后未提升队列基线的及时命中率。 [E011 容量余量](community-queues/experiments/runs/analysis/E011-2026-12-01T16-23-23-306Z-23140/summary.md) · [E012 替代拓扑](community-queues/experiments/runs/analysis/E012-2026-12-01T16-39-15-419Z-12000/summary.md) · [E015 在线预警](community-queues/experiments/runs/analysis/E015-2026-12-02T09-32-39-732Z-40008/summary.md)
 
 这个表述把已发表的预测式流量工程、稳健分流和最大利用率计算作为方法背景，将贡献落到可复核的干预、队列终点与结果边界。Abilene 的原档比例在所用回放模型中没有产生持续积压，主压力档把需求同比放大约 13.9 倍，相关预测结果的证据来自真实需求序列驱动的链路模型。 [COPE 原文](https://www.cs.utexas.edu/~lili/papers/pub/sigcomm06.pdf) · [E014 回放结果](community-queues/experiments/runs/analysis/E014-2026-12-02T07-25-45.599915Z/summary.md)

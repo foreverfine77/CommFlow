@@ -62,7 +62,7 @@ export function arrivals(graph, hotspots, row) {
   return { sources, destinations, maxRate };
 }
 
-function packetRoutes(row, packets, plans, graph, hotspots) {
+export function packetRoutes(row, packets, plans, graph, hotspots) {
   if (row.strategy === 'full_waiting') return undefined;
   const draw = random(Number(row.route_seed));
   if (row.strategy === 'oracle_AB' || row.strategy === 'online_AB') {

@@ -7,7 +7,7 @@ const spareHops = 2;
 const iterations = 96;
 const crossShare = 90;
 
-export function prepare(graph, hotspots) {
+export function prepare(graph, hotspots, customWeights) {
   const { n, nodes, size, neighbors, distances } = graph;
   const frames = [];
   const stateCount = n * (spareHops + 1);
@@ -36,16 +36,18 @@ export function prepare(graph, hotspots) {
     offsets[stage] = transitions.length;
     const inflow = Uint32Array.from(nodes, node => {
       if (node === destination) return 0;
+      if (customWeights) return customWeights(node, destination);
       return Math.floor(node / size) === Math.floor(destination / size)
         ? scale * (100 - crossShare) * size
         : crossShare * (size - 1) * (1 + (hotspotNodes?.has(destination) ? size / hotspots[0].length : 0));
     });
     frames.push({ stages, offsets, links: Uint16Array.from(transitions), inflow });
   }
-  if (frames.reduce((total, { inflow }) => total + inflow.reduce((a, b) => a + b, 0), 0) !== demand) {
+  const actual = frames.reduce((total, { inflow }) => total + inflow.reduce((a, b) => a + b, 0), 0);
+  if (!actual || (!customWeights && actual !== demand)) {
     throw new Error('Origin-destination weights do not sum to the declared demand');
   }
-  return { frames, stateCount, demand };
+  return { frames, stateCount, demand: actual };
 }
 
 function pricePaths(graph, problem, tolls, keepTree = false) {
@@ -95,7 +97,7 @@ export function bounds(graph, problem, slots, { keepMixture = false } = {}) {
   const bridgeTolls = Float64Array.from(graph.bridge, degree => Number(degree > 0));
   const bridgeCost = pricePaths(graph, problem, bridgeTolls).minCost;
   const bridgeSlots = bridgeTolls.reduce((total, toll, node) => total + toll * slots[node], 0);
-  let best = { upper: problem.demand * bridgeSlots / (4 * bridgeCost), minCost: bridgeCost,
+  let best = { upper: bridgeCost > 0 ? problem.demand * bridgeSlots / (4 * bridgeCost) : Infinity, minCost: bridgeCost,
     weightedSlots: bridgeSlots, tolls: bridgeTolls };
   let lower = 0;
   let mixtureSize = 0;

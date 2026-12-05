@@ -1,15 +1,32 @@
 # CommFlow
 
-CommFlow 记录双社团网络中队列信息时效、桥接转发能力和路径分配对拥塞的影响。
+**总流量没有增加，为什么原来的路径还是排起了队？** 例如，在跨数据中心的副本同步中，源站点可以继续以原速率发送，但临时改由另一组站点接收。瓶颈可能随之转移。CommFlow 研究这种短时目的地漂移下，事前设定的固定分流和检测后换路，哪一种在整个观察期积下的队列更少，以及需求复原后发生了什么。
 
-- [论文题目与研究问题](paper-title.md)
-- [论文正文初稿](paper-draft.md)
-- [相关工作与贡献边界](related-work.md)
-- [仿真代码与复现方法](community-queues/README.md)
-- [实验编号与归档台账](community-queues/experiments/README.md)
-- [容量余量复验结果](community-queues/experiments/runs/analysis/E011-2026-12-01T16-23-23-306Z-23140/summary.md)
-- [替代拓扑和固定分流对照](community-queues/experiments/runs/analysis/E012-2026-12-01T16-39-15-419Z-12000/summary.md)
-- [需求形态与在线换路](community-queues/experiments/runs/analysis/E013-2026-12-02T07-22-45-067Z-50200/summary.md)
-- [Abilene 公开流量留出回放](community-queues/experiments/runs/analysis/E014-2026-12-02T07-25-45.599915Z/summary.md)
-- [容量余量与队列监测的在线预警对照](community-queues/experiments/runs/analysis/E015-2026-12-02T09-32-39-732Z-40008/summary.md)
-- [仿真工具、复现命令与证据范围](community-queues/experiments/reproducibility.md)
+[中文论文 PDF](output/pdf/CommFlow-paper-zh.pdf) · [可编辑 Word 稿](output/docx/CommFlow-中文论文稿.docx) · [问题来源与贡献说明（TXT）](output/研究问题的工程来源与方法说明.txt)
+
+## 论文发现
+
+在 48 个独立验证拓扑中，预知实际热点的线性规划固定分流（LP）在 29 个拓扑上处于容量内。这里的 LP 在给定路径内预先选择每条路径分走多少报文，使两种需求下最忙节点的利用率尽量低。在这 29 个拓扑上，漂移持续 500 步时，比较结果随回切规则反转：
+
+| 反应策略的回切规则 | 反应减 LP 的平均累计队列 |
+| --- | ---: |
+| 200 步回切窗 | +9.27 万包·步 |
+| 50 步回切窗，仅使用已经观测到的报文 | −6.78 万包·步 |
+| 需求复原时立即回切，使用已知复原时点 | −9.03 万包·步 |
+
+负值表示反应更省。触发和需求估计保持一致，提前回切带来的改善发生在需求复原后。若 LP 按另一组完全不重合的热点规划，实际强漂移下 48 个验证拓扑全部超载，各时长档的反应平均累计队列都更低。这个压力对照说明，容量余量应按实际需求判断。
+
+## 新在哪里，有什么用
+
+论文设计了固定总发包率下的配对逐包评估，各策略使用同一条到达序列。把累计队列差分成漂移前、等待、首次换路后至复原、复原后四段，再单独改变回切规则，就能检验差额在哪个时段形成，以及排序是否由回切造成。LP 固定分流和 KL 检测提供实验对照与实现手段，主要贡献是这种评估设计及回切消融得到的实证发现。
+
+对网络控制器的性能评估，这意味着**要记录需求复原后的队列，并同时检查触发和回切设置**。只看漂移期，可能得到相反的策略排序。现有逐包实验使用 72 个 40 节点随机拓扑和节点服务模型。附录中的 Abilene 真实矩阵给出了源宿构成效应的量级，真实链路容量下的策略排序仍待验证。双社团实验是研究起点，现稿的主实验考察一般拓扑上的目的地漂移。
+
+## 论文与复现
+
+- [论文 Markdown 源稿](paper-draft.md)
+- [复现命令、实验数据与制图说明](paper/README.md)
+- [回切、热点错配和混合比例的消融数据](community-queues/experiments/follow-up-results/reserve-react-ablation-v6.json)
+- [48 个独立拓扑的逐场景结果](community-queues/experiments/follow-up-results/reserve-react-validation-v5.json)
+- [Abilene 总量与构成分解](community-queues/experiments/follow-up-results/abilene-composition.json)
+- [早期社团网络实验与实验台账](community-queues/experiments/README.md)

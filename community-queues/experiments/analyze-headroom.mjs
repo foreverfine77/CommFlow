@@ -27,6 +27,17 @@ async function readHashed(url, digest) {
   return data;
 }
 
+async function readTrees(routeDir, routes) {
+  const trees = {};
+  for (const [demand, plan] of Object.entries(routes.trees)) {
+    const buffer = gunzipSync(await readHashed(new URL(plan.file, routeDir), plan.sha256));
+    const data = new Int16Array(buffer.length / 2);
+    for (let i = 0; i < data.length; i++) data[i] = buffer.readInt16LE(2 * i);
+    trees[demand] = data;
+  }
+  return trees;
+}
+
 async function readProjection(record, row, planName) {
   // Resolve archived paths relative to the run directory so the repository can be moved.
   const batchId = basename(dirname(record.snapshot.path.replaceAll('\\', '/')));
@@ -46,22 +57,26 @@ async function readProjection(record, row, planName) {
   const projectionKey = routeDir.href + '|' + record.routeMetadataSha256;
   if (!projections.has(projectionKey)) {
     const routes = JSON.parse(await readHashed(new URL('routes.json', routeDir), record.routeMetadataSha256));
-    const trees = {};
-    for (const [demand, plan] of Object.entries(routes.trees)) {
-      const buffer = gunzipSync(await readHashed(new URL(plan.file, routeDir), plan.sha256));
-      const data = new Int16Array(buffer.length / 2);
-      for (let i = 0; i < data.length; i++) data[i] = buffer.readInt16LE(2 * i);
-      trees[demand] = data;
-    }
+    const trees = await readTrees(routeDir, routes);
     const family = routes.topologyFamily ?? 'preferential';
     const withRobust = ['E012', 'E013'].includes(row.experiment_id);
     if (withRobust && family !== 'ring') throw new Error('Execution route archive has the wrong topology family');
     if (row.topology_family && row.topology_family !== family) throw new Error('Manifest and archived topology differ');
-    const result = project(topology(Number(row.topology_seed), Number(row.cross_edges), family), routes, trees, withRobust);
+    const graph = topology(Number(row.topology_seed), Number(row.cross_edges), family);
+    const result = project(graph, routes, trees, withRobust);
     if (withRobust && JSON.stringify(routes.robust) !== JSON.stringify(result.robust)) {
       throw new Error('The archived robust mixture disagrees with its recomputed optimum');
     }
-    projections.set(projectionKey, { ...result, family, hotspots: routes.hotspots });
+    const loadPlans = async () => {
+      const data = await readTrees(routeDir, routes);
+      const plans = Object.fromEntries(Object.entries(routes.trees).map(([name, plan]) => {
+        const length = data[name].length / plan.count;
+        return [name, { mixtureSize: plan.count, trees: Array.from({ length: plan.count },
+          (_, i) => data[name].subarray(i * length, (i + 1) * length)) }];
+      }));
+      return { ...plans, robust: result.robust ?? project(graph, routes, data, true).robust };
+    };
+    projections.set(projectionKey, { ...result, family, hotspots: routes.hotspots, serviceCycle: routes.serviceCycle, loadPlans });
   }
   return projections.get(projectionKey);
 }

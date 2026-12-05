@@ -1,0 +1,111 @@
+{
+  "trainingMatrices": 4032,
+  "leaveOutMatrices": 44064,
+  "constantTotalShiftInjection": {
+    "0.05": {
+      "baseWindows": 11705,
+      "destinationPairs": 66,
+      "nativeCrossingRate": 0.0,
+      "normalizedCrossingRate": 0.007927200238178453,
+      "changeAt90P05P50P95": [
+        -0.04500000000000004,
+        0.004854032580376311,
+        0.05823392453924586
+      ]
+    },
+    "0.1": {
+      "baseWindows": 11705,
+      "destinationPairs": 66,
+      "nativeCrossingRate": 0.0,
+      "normalizedCrossingRate": 0.0947950241414573,
+      "changeAt90P05P50P95": [
+        -0.08999999999999997,
+        0.023853482655823877,
+        0.12745493301803976
+      ]
+    },
+    "0.2": {
+      "baseWindows": 11705,
+      "destinationPairs": 66,
+      "nativeCrossingRate": 0.0,
+      "normalizedCrossingRate": 0.43838944765899057,
+      "changeAt90P05P50P95": [
+        -0.1255900097201646,
+        0.08578141817223273,
+        0.2999484894808675
+      ]
+    }
+  },
+  "groups": {
+    "all": {
+      "n": 44060,
+      "weeks": 24,
+      "compositionShare": 0.5785334484492163,
+      "compositionShare95": [
+        0.5577970335570137,
+        0.608248420158823
+      ],
+      "compositionDominates": 0.6727417158420336,
+      "absCompositionMedian": 0.001818748828341611,
+      "absCompositionP95": 0.017430459110892815,
+      "absDestinationOnlyMedian": 0.0010773189234081792,
+      "absDestinationOnlyP95": 0.009895848196528242,
+      "absTotalChangeP95": 0.02409760821804754,
+      "oldMLUMedian": 0.04844174909751685,
+      "oldMLUMax": 0.6876200061068236
+    },
+    "within1Percent": {
+      "n": 11705,
+      "weeks": 24,
+      "compositionShare": 0.8671262004817313,
+      "compositionShare95": [
+        0.8429849357202782,
+        0.8874929906646708
+      ],
+      "compositionDominates": 0.8947458351131995,
+      "absCompositionMedian": 0.0015224478820807046,
+      "absCompositionP95": 0.007392077303982584,
+      "absDestinationOnlyMedian": 0.0009233843901394123,
+      "absDestinationOnlyP95": 0.0037483319489978765,
+      "absTotalChangeP95": 0.0075181076474060676,
+      "oldMLUMedian": 0.04983227005750297,
+      "oldMLUMax": 0.6864386228005182
+    },
+    "within0.5Percent": {
+      "n": 5998,
+      "weeks": 24,
+      "compositionShare": 0.9263297245360241,
+      "compositionShare95": [
+        0.9096519445021095,
+        0.9393939619185907
+      ],
+      "compositionDominates": 0.9449816605535178,
+      "absCompositionMedian": 0.0015242599759212618,
+      "absCompositionP95": 0.007396190645902766,
+      "absDestinationOnlyMedian": 0.0009379689660141848,
+      "absDestinationOnlyP95": 0.003722432488912488,
+      "absTotalChangeP95": 0.007327325683712839,
+      "oldMLUMedian": 0.0501685624979934,
+      "oldMLUMax": 0.6864386228005182
+    },
+    "within0.1Percent": {
+      "n": 1205,
+      "weeks": 24,
+      "compositionShare": 0.9840960525456481,
+      "compositionShare95": [
+        0.9803552282585773,
+        0.9870343754643003
+      ],
+      "compositionDominates": 0.9908713692946058,
+      "absCompositionMedian": 0.0014992519719307204,
+      "absCompositionP95": 0.007555581354248406,
+      "absDestinationOnlyMedian": 0.0009321862303655566,
+      "absDestinationOnlyP95": 0.0039445112683887595,
+      "absTotalChangeP95": 0.00755901362488268,
+      "oldMLUMedian": 0.051121912012913294,
+      "oldMLUMax": 0.6864386228005182
+    }
+  },
+  "archiveSha256": "2f311130d77e40db88da1aa6db8055b6fce8d077bf4bae87398563e1b84e70ce",
+  "topologySha256": "cf951d6a6c007eb54f85518dc7b846ab15507d8b3216a26f4a4af4d465054db1"
+}

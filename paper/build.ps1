@@ -7,7 +7,7 @@ try {
     $arguments = @(
         'paper-draft.md', '--standalone', '--number-sections',
         '--metadata-file=paper/pdf.yaml', '--bibliography=paper/references.bib',
-        '--citeproc', '--pdf-engine=xelatex', '--resource-path=.', "--output=$output"
+        '--citeproc', '--lua-filter=paper/number-equations.lua', '--pdf-engine=xelatex', '--resource-path=.', "--output=$output"
     )
     if (Test-Path -LiteralPath 'paper/authors.yaml') {
         $arguments += '--metadata-file=paper/authors.yaml'

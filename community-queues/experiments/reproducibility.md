@@ -59,3 +59,41 @@ python .\community-queues\experiments\replay-abilene.py
 
 训练段先于留出测试段。输入是按 5 分钟汇总的真实源宿需求，排队结果来自有向链路流体模型。发布者省略的零需求按零读取，缺失的整窗保留为时间间隔缺口。压缩档无需解包到磁盘。公开数据引用按数据发布页执行。 [E014 事前方案](E014-abilene-replay.md) · [Abilene 数据格式](https://sndlib.put.poznan.pl/download/abilene-rm.txt)
 
+## 补充逐包实验与分析
+
+余量诊断和 Max-Weight 对照在 E013 和 E015 运行归档生成后执行。逐包回放会核对到达序列的 SHA-256，并逐步对照旧路线的归档队列。下列命令从仓库根目录运行。
+
+~~~powershell
+node community-queues/experiments/analyze-headroom-limits.mjs
+node community-queues/experiments/compare-packet-policies.mjs
+python -c "from urllib.request import urlretrieve; urlretrieve('https://sndlib.put.poznan.pl/download/sndlib-networks-native/geant.txt', 'community-queues/experiments/public-data/geant-topology.txt')"
+node community-queues/experiments/sweep-demand-surface.mjs
+New-Item -ItemType Directory -Force tmp | Out-Null
+python community-queues/experiments/export-abilene-packet-input.py tmp/abilene-packet-input.json
+node community-queues/experiments/replay-abilene-packets.mjs tmp/abilene-packet-input.json
+~~~
+
+GEANT 使用 SNDlib native 格式，拓扑文件 SHA-256 为 `ff316c23220ff4485deafcb8701d49c353db0c80072152df3ed9023ed4b4f4ff`。Abilene 逐包运行使用上一节相同的两份输入、Python 版本和依赖。导出程序对前 28 日重新拟合固定分流，选取四个留出日。原始输入从数据发布者下载。 [GEANT 拓扑](https://sndlib.put.poznan.pl/geant.overview.action) · [数据许可](https://sndlib.put.poznan.pl/LICENSE.txt)
+
+| 产物 | 重跑依据 |
+|---|---|
+| [余量诊断](follow-up-results/headroom-limits.md) · [机器可读数据](follow-up-results/headroom-limits.json) | E013 开发拓扑按种子排序，前四个训练，后四个定阈值。E015 的 12 个种子只作留出评估。报告留有模型系数、特征标准化参数、阈值和拓扑整组重抽样区间。 |
+| [逐包策略与斜率](follow-up-results/packet-policies.md) · [逐场景结果](follow-up-results/packet-policies.json) | E015 拓扑种子按升序每三个取一个，两档跨边，固定第一次路径抽样。策略对照为 16/17 包每步，斜率再加入 14 包每步。旧路线与换路组复用相同的到达、服务周期与路径抽样规则。 |
+| [需求参数面](follow-up-results/demand-surface.md) · [逐场景结果](follow-up-results/demand-surface.json) | 三个种子，每个结构执行 16 组交叉参数，并匹配稳定需求对照。GEANT 三个种子复用同一张真实图。 |
+| [Abilene 逐包回放](follow-up-results/abilene-packets.md) · [逐档结果](follow-up-results/abilene-packets.json) | 四个留出日，四档压力。使用两项链路 MLU 与总流量评估未来逐包积压，记录交付及丢弃于输入缺口的包，核对包守恒。 |
+
+## 预留与反应
+
+使用 Node.js 24；Abilene 分解沿用上文的 SNDlib 输入与 NumPy、SciPy 版本。复现前安装 Matplotlib，再从仓库根目录执行。
+
+~~~powershell
+python community-queues/experiments/abilene-composition.py
+node community-queues/experiments/reserve-or-react.mjs
+node community-queues/experiments/reserve-or-react.mjs --mild
+python paper/plot_reserve_react.py
+~~~
+
+阈值由 8 个开发拓扑上的 80 次稳定轨迹校准。24 个留出拓扑各扫描 7 个漂移时长，同一拓扑及漂移时长下，各策略共享注入包、服务条件和路径抽样的随机源。结果包含全周期队列、吞吐、时延、逐次触发与重估时点，以及按拓扑配对重抽样的区间。Abilene 绝对分解份额按 24 周整组重抽样，半合成漂移在每个起始矩阵内保持源流量和总量固定。 [闭环结果](follow-up-results/reserve-or-react.json) · [Abilene 分解](follow-up-results/abilene-composition.json)
+
+温和漂移先按静态规划负荷筛选共同的目的地改送比例，再按基准容量的 72%、82% 和 92% 扫描同一组拓扑。每档独立校准触发阈值。若系统未安装中文字体，可向制图脚本传入 `--font` 指向字体文件。 [温和漂移结果](follow-up-results/reserve-or-react-mild.md) · [逐场景数据](follow-up-results/reserve-or-react-mild.json)
+

@@ -93,7 +93,7 @@ function observations(records, size) {
     .map(epoch => ({ values: epoch.values, label: Number(truth(row.onset[size], epoch.t)) })));
 }
 
-function fit(data, indices) {
+export function fit(data, indices) {
   const averages = indices.map(i => mean(data.map(row => row.values[i])));
   const scales = indices.map((i, j) => Math.sqrt(mean(data.map(row => (row.values[i] - averages[j]) ** 2))) || 1);
   const input = values => [1, ...indices.map((i, j) => (values[i] - averages[j]) / scales[j])];

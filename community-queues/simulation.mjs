@@ -198,6 +198,7 @@ export function simulate(graph, packets, reads, {
     }
     if (trace) trace.recordStep(t, sum(queued), bridgeNodes.reduce((total, node) => total + queued[node], 0),
       delivered - deliveredBefore);
+    trace?.recordNodeQueues?.(t, queued);
     if (measuring) {
       const row = blockSums[Math.floor((t - warmup) / block)];
       for (let node = 0; node < n; node++) row[node] += queued[node];

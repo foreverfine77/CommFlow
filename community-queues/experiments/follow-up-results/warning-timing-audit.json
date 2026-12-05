@@ -1,0 +1,46 @@
+{
+  "block": 200,
+  "topologyClusters": 12,
+  "cases": 455,
+  "controls": 265,
+  "retrospectivelyMatchedHits": {
+    "queue": 247,
+    "queueKl": 249
+  },
+  "retrospectivelyMatchedThresholds": {
+    "queue": 0.5878642301630329,
+    "queueKl": 0.4384114473111678
+  },
+  "difference": 0.004395604395604396,
+  "bootstrap95": [
+    -0.015730337078651686,
+    0.04357298474945534
+  ],
+  "bootstrapReplicates": 2000,
+  "approximate80PercentPowerMinimumDifference": 0.043290071560625344,
+  "knownChangeImmediateAlarm": {
+    "hits": 49,
+    "falseAlarms": 195
+  },
+  "scoringGridCeilingWithKnownOnset": 455,
+  "kendallAucByPairType": {
+    "sameRate": {
+      "pairs": 19422,
+      "injectionRateAuc": 0.5,
+      "utilizationAuc": 0.6584800741427247
+    },
+    "crossRate": {
+      "pairs": 109278,
+      "injectionRateAuc": 0.9743864272772196,
+      "utilizationAuc": 0.9451399183733231
+    }
+  },
+  "timingAtNominalChange": {
+    "labelAtNominalChange": 323,
+    "steadyAmongLabelsAtNominalChange": 36,
+    "queueHits": 247,
+    "hitsBeforeNominalChange": 240,
+    "steadyAmongHitsBeforeNominalChange": 34,
+    "casesWithActualShift": 381
+  }
+}

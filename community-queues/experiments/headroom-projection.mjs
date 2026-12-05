@@ -1,6 +1,6 @@
 import { prepare } from '../path-capacity-bound.mjs';
 
-function routeLoads(graph, problem, serviceCycle, trees, count) {
+export function routeLoads(graph, problem, serviceCycle, trees, count, byDestination = false) {
   const { n } = graph;
   const { frames, stateCount, demand } = problem;
   const treeSize = n * stateCount;
@@ -9,9 +9,11 @@ function routeLoads(graph, problem, serviceCycle, trees, count) {
   if (!count || plans.length !== count || plans.some(plan => plan.length !== treeSize) ||
       (!Array.isArray(trees) && trees.length !== count * treeSize)) throw new Error('Invalid route dimensions');
   const work = new Float64Array(n);
+  const split = byDestination ? graph.nodes.map(() => new Float64Array(n)) : null;
   const flow = new Float64Array(stateCount);
   for (const tree of plans) {
     for (const [destination, { inflow, stages }] of frames.entries()) {
+      const targetWork = split?.[destination] ?? work;
       const offset = destination * stateCount;
       flow.fill(0);
       flow.set(inflow, 2 * n);
@@ -20,15 +22,15 @@ function routeLoads(graph, problem, serviceCycle, trees, count) {
         const next = tree[offset + state];
         if (next < 0) continue;
         const packets = flow[state];
-        work[state % n] += packets;
+        targetWork[state % n] += packets;
         flow[next] += packets;
       }
     }
   }
-  return work.map((value, node) => {
-    const service = serviceCycle.reduce((sum, phase) => sum + phase[node], 0) / serviceCycle.length;
-    return value / (service * demand * count);
-  });
+  const divisor = graph.nodes.map(node => serviceCycle.reduce((sum, phase) => sum + phase[node], 0) /
+    serviceCycle.length * demand * count);
+  const normalize = values => values.map((value, node) => value / divisor[node]);
+  return split ? split.map(normalize) : normalize(work);
 }
 
 function capacityOf(loads) {
@@ -53,8 +55,9 @@ export function project(graph, routes, trees, withRobust = false) {
       Math.abs(updated.capacity - routes.trees.B.lower) > 1e-9) {
     throw new Error('Projected A→A or B→B capacity differs from the path planner');
   }
-  const staleCapacityAt = percent => capacityOf(aa.map((load, node) => load + (ba[node] - load) * percent / 50)).capacity;
-  const result = { normal, updated, old: capacityOf(ba), staleCapacityAt };
+  const staleLoadsAt = percent => aa.map((load, node) => load + (ba[node] - load) * percent / 50);
+  const staleCapacityAt = percent => capacityOf(staleLoadsAt(percent)).capacity;
+  const result = { normal, updated, old: capacityOf(ba), staleCapacityAt, staleLoadsAt };
   if (!withRobust) return result;
   const ab = evaluate(demandA, 'B');
   let best = Infinity;

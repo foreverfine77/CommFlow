@@ -1,18 +1,48 @@
 # 论文与复现材料
 
-[论文源稿](../paper-draft.md) · [排版稿](../output/pdf/CommFlow-manuscript.pdf) · [参考文献库](references.bib) · [相关工作](../related-work.md)
+[中文 Word 稿](../output/docx/CommFlow-中文论文稿.docx) · [论文源稿](../paper-draft.md) · [中文 PDF](../output/pdf/CommFlow-paper-zh.pdf) · [参考文献库](references.bib) · [相关工作](../related-work.md)
 
 ## 生成图表和论文
 
-需要 Python 3.11、NumPy、Matplotlib、Pandoc 和带有 ctex 的 XeLaTeX。论文排版配置使用 Windows 中文字体，制图使用 TeX Live 中的 Fandol 字体。以下命令从仓库根目录执行。若用其他中文字体，可把文件路径传给图表脚本的 --font 选项。
+从仓库根目录执行以下命令。图表需要 Python、NumPy 和 Matplotlib，图中的中文用宋体，英文和数字用 Times New Roman。Word 版需要 Pandoc 和 python-docx。
 
 ~~~powershell
-$font = kpsewhich FandolHei-Regular.otf
-python .\paper\plot_figures.py --font $font
-.\paper\build.ps1
+python .\paper\plot_reserve_react.py
+python .\paper\plot_cost_schematic.py
+python .\paper\build_word.py --output output/docx/CommFlow-中文论文稿.docx
 ~~~
 
-同一个脚本从已归档的队列轨迹和统计结果生成 PNG 与矢量 PDF。图 1 取种子 101、80 条跨边、每步 16 包和首次路径抽样的五条轨迹，用于说明时间尺度。图 2–4 使用各实验的汇总统计。PDF 的引文和参考文献由 Pandoc 根据同一份 BibTeX 自动生成。该文件也可导入 Zotero。
+正文图使用逐包实验的四阶段队列面积、独立拓扑的容量余量及机制消融结果。PDF 构建使用矢量图；Markdown 中保留同版 PNG 供预览与 Word 构建使用。附录提供 Abilene 构成效应图和对应表格。
+
+## 复现论文对照
+
+需要 Node.js 和可导入 SciPy 的 Python 3。在仓库根目录运行以下命令。如果 `python` 对应其他环境，可以通过 `COMMFLOW_PYTHON` 指向已安装 SciPy 的 Python 可执行文件。
+
+~~~powershell
+node .\community-queues\experiments\validate-reserve-react.mjs strong
+node .\community-queues\experiments\validate-reserve-react.mjs mild
+node .\community-queues\experiments\validate-reserve-react.mjs validation
+node .\community-queues\experiments\validate-reserve-react.mjs spread
+node .\community-queues\experiments\validate-reserve-react.mjs ablation
+python .\paper\plot_reserve_v6.py
+pandoc paper-draft.md --standalone --number-sections --metadata-file=paper/pdf.yaml --bibliography=paper/references.bib --citeproc --lua-filter=paper/number-equations.lua --pdf-engine=xelatex --resource-path=. --output=output/pdf/CommFlow-reserve-or-react-v6.pdf
+~~~
+
+脚本按场景复现已有对照。消融包含热点错配、回切窗口、复原时回切、一次规划、三档 HYB 分流比例，以及两条用于制图的逐步轨迹。[强漂移](../community-queues/experiments/follow-up-results/reserve-react-strong-v5.json) · [温和漂移](../community-queues/experiments/follow-up-results/reserve-react-mild-v5.json) · [独立拓扑](../community-queues/experiments/follow-up-results/reserve-react-validation-v5.json) · [五热点](../community-queues/experiments/follow-up-results/reserve-react-spread-v5.json) · [消融](../community-queues/experiments/follow-up-results/reserve-react-ablation-v6.json)
+
+早期双社团示意图的静态稿与离线网页使用同一份 Three.js 场景。修改节点或示意路径后，可用以下命令重新生成。
+
+~~~powershell
+New-Item -ItemType Directory -Force tmp/three | Out-Null
+curl.exe -fLsS https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.js -o tmp/three/three.core.mjs
+curl.exe -fLsS https://cdn.jsdelivr.net/npm/three@0.180.0/LICENSE -o tmp/three/three-LICENSE.txt
+node paper/build_community_flow.mjs tmp/three/three.core.mjs tmp/three/three-LICENSE.txt
+python paper/plot_community_flow.py --font "$env:WINDIR\Fonts\simsun.ttc" --latin-font "$env:WINDIR\Fonts\times.ttf"
+~~~
+
+在新版浏览器中打开 output/community-flow/community-flow.html，可同步旋转左右两个场景。
+
+修改图表或公式顺序后，在 Word 中按 Ctrl+A、F9 刷新编号和交叉引用。修改引文或参考文献时，可更新源稿和 BibTeX 后重新构建，也可在 Word 中同时修改正文引文和文末条目。A4 稿件采用 GB/T 7713.2—2022 的结构与题注规则，并用 IEEE 的顺序编号和参考文献样式。[GB/T 7713.2—2022](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=0B963916637B8F34B295FCF4A51A1BE5) · [IEEE Editorial Style Manual](https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-the-text-of-your-article/ieee-editorial-style-manual/)
 
 ## 归档内容
 
